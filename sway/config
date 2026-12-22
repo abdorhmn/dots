@@ -1,1 +1,324 @@
+# Default config for sway
+#
+# Copy this to ~/.config/sway/config and edit it to your liking.
+#
+# Read `man 5 sway` for a complete reference.
 
+# Wallpaper Integration with PYWAL
+include "$HOME/.cache/wal/colors-sway"
+
+exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
+exec systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
+
+default_border none
+
+gaps inner 5px
+gaps outer 7px
+
+### Variables
+#
+# Logo key. Use Mod1 for Alt.
+set $mod Mod4
+# Home row direction keys, like vim
+set $left h
+set $down j
+set $up k
+set $right l
+# Your preferred terminal emulator
+set $term foot
+# Your preferred application launcher
+set $menu rofi -show drun
+
+### Output configuration
+#
+# Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
+output "*" background $wallpaper fill
+client.focused $color0 $background $foreground $color7 $background
+#
+# Example configuration:
+#
+#   output HDMI-A-1 resolution 1920x1080 position 1920,0
+#
+# You can get the names of your outputs by running: swaymsg -t get_outputs
+### Idle configuration
+#
+# Example configuration:
+#
+
+exec_always pkill -x hypridle; hypridle
+
+# This will lock your screen after 300 seconds of inactivity, then turn off
+# your displays after another 300 seconds, and turn your screens back on when
+# resumed. It will also lock your screen before your computer goes to sleep.
+
+# Launching Notifications
+exec_always dunst
+
+exec_always kanshi
+
+### Input configuration
+#
+# Example configuration:
+#
+   input type:touchpad {
+       dwt enabled
+       tap enabled
+       natural_scroll enabled
+       middle_emulation enabled
+   }
+    
+   input type:pointer {
+       accel_profile "flat"
+   }
+#
+#   input type:keyboard {
+#       xkb_layout "eu"
+#   }
+#
+# You can also configure each device individually.
+# Read `man 5 sway-input` for more information about this section.
+
+### Key bindings
+#
+# Basics:
+#
+    # Start a terminal
+    bindsym $mod+Return exec $term
+
+    # Kill focused window
+    bindsym $mod+Shift+q kill
+
+    # Start your launcher
+    bindsym $mod+D exec $menu
+
+    # Drag floating windows by holding down $mod and left mouse button.
+    # Resize them with right mouse button + $mod.
+    # Despite the name, also works for non-floating windows.
+    # Change normal to inverse to use left mouse button for resizing and right
+    # mouse button for dragging.
+
+    floating_modifier $mod normal
+
+    # Reload the configuration file
+    bindsym $mod+Shift+c reload
+
+   # Sleep shortcut (systemd will automatically intercept this and lock the screen first)
+bindsym $mod+Shift+s exec systemctl suspend
+
+# Manual lock shortcut (remains the same)
+bindsym $mod+ctrl+l exec hyprlock
+    # Exit sway (logs you out of your Wayland session)
+    bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
+#
+# Moving around:
+#
+    # Move your focus around
+    bindsym $mod+$left focus left
+    bindsym $mod+$down focus down
+    bindsym $mod+$up focus up
+    bindsym $mod+$right focus right
+    # Or use $mod+[up|down|left|right]
+    bindsym $mod+Left focus left
+    bindsym $mod+Down focus down
+    bindsym $mod+Up focus up
+    bindsym $mod+Right focus right
+
+    # Move the focused window with the same, but add Shift
+    bindsym $mod+Shift+$left move left
+    bindsym $mod+Shift+$down move down
+    bindsym $mod+Shift+$up move up
+    bindsym $mod+Shift+$right move right
+    # Ditto, with arrow keys
+    bindsym $mod+Shift+Left move left
+    bindsym $mod+Shift+Down move down
+    bindsym $mod+Shift+Up move up
+    bindsym $mod+Shift+Right move right
+#
+# Workspaces:
+#
+    # Switch to workspace
+    bindsym $mod+1 workspace number 1
+    bindsym $mod+2 workspace number 2
+    bindsym $mod+3 workspace number 3
+    bindsym $mod+4 workspace number 4
+    bindsym $mod+5 workspace number 5
+    bindsym $mod+6 workspace number 6
+    bindsym $mod+7 workspace number 7
+    bindsym $mod+8 workspace number 8
+    bindsym $mod+9 workspace number 9
+    bindsym $mod+0 workspace number 10
+    # Move focused container to workspace
+    bindsym $mod+Shift+1 move container to workspace number 1
+    bindsym $mod+Shift+2 move container to workspace number 2
+    bindsym $mod+Shift+3 move container to workspace number 3
+    bindsym $mod+Shift+4 move container to workspace number 4
+    bindsym $mod+Shift+5 move container to workspace number 5
+    bindsym $mod+Shift+6 move container to workspace number 6
+    bindsym $mod+Shift+7 move container to workspace number 7
+    bindsym $mod+Shift+8 move container to workspace number 8
+    bindsym $mod+Shift+9 move container to workspace number 9
+    bindsym $mod+Shift+0 move container to workspace number 10
+    # Note: workspaces can have any name you want, not just numbers.
+    # We just use 1-10 as the default.
+#
+# Layout stuff:
+#
+    # You can "split" the current object of your focus with
+    # $mod+b or $mod+v, for horizontal and vertical splits
+    # respectively.
+    bindsym $mod+b splith
+    bindsym $mod+v splitv
+
+    # Switch the current container between different layout styles
+    bindsym $mod+s layout stacking
+    bindsym $mod+w layout tabbed
+    bindsym $mod+e layout toggle split
+
+    # Make the current focus fullscreen
+    bindsym $mod+f fullscreen
+
+    # Toggle the current focus between tiling and floating mode
+    bindsym $mod+Shift+space floating toggle
+
+    # Swap focus between the tiling area and the floating area
+    bindsym $mod+space focus mode_toggle
+    bindsym $mod+Shift+F sticky toggle
+
+    # Move focus to the parent container
+    bindsym $mod+a focus parent
+
+	bindsym $mod+Shift+w exec ~/.local/bin/select-wallpaper.sh
+#
+# Scratchpad:
+#
+    # Sway has a "scratchpad", which is a bag of holding for windows.
+    # You can send windows there and get them back later.
+
+    # Move the currently focused window to the scratchpad
+    bindsym $mod+Shift+minus move scratchpad
+
+    # Show the next scratchpad window or hide the focused scratchpad window.
+    # If there are multiple scratchpad windows, this command cycles through them.
+    bindsym $mod+minus scratchpad show
+#
+# Resizing containers:
+#
+mode "resize" {
+    # left will shrink the containers width
+    # right will grow the containers width
+    # up will shrink the containers height
+    # down will grow the containers height
+    bindsym $left resize shrink width 10px
+    bindsym $down resize grow height 10px
+    bindsym $up resize shrink height 10px
+    bindsym $right resize grow width 10px
+
+    # Ditto, with arrow keys
+    bindsym Left resize shrink width 10px
+    bindsym Down resize grow height 10px
+    bindsym Up resize shrink height 10px
+    bindsym Right resize grow width 10px
+
+    # Return to default mode
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+bindsym $mod+r mode "resize"
+#
+# Utilities:
+#
+    # Special keys to adjust volume via PulseAudio
+    bindsym --locked XF86AudioMute exec pactl set-sink-mute \@DEFAULT_SINK@ toggle
+    bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume \@DEFAULT_SINK@ -2%
+    bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume \@DEFAULT_SINK@ +2%
+    bindsym --locked XF86AudioMicMute exec pactl set-source-mute \@DEFAULT_SOURCE@ toggle
+    # Special keys to adjust brightness via brightnessctl
+    bindsym --locked XF86MonBrightnessDown exec brightnessctl set 2%-
+    bindsym --locked XF86MonBrightnessUp exec brightnessctl set 2%+
+    # Special keys to interact with media via playerctl
+    bindsym XF86AudioPlay exec playerctl play-pause
+    bindsym XF86AudioPause exec playerctl play-pause
+    bindsym XF86AudioNext exec playerctl next
+    bindsym XF86AudioPrev exec playerctl previous
+    bindsym XF86AudioStop exec playerctl stop
+    # Special key to take a screenshot with grim
+    # bindsym Print exec grim -g "$(slurp)" "$HOME/Pictures/Screenshots/screenshot-$(date '+%y%m%d_%H-%M-%S').png"
+    # bindsym Print exec sh -c 'grim -g "$(slurp)" - | wl-copy -t image/png'
+	bindsym Print exec grim -g "$(slurp)" - | tee "$HOME/Pictures/Screenshots/screenshot-$(date +%Y%m%d_%H%M%S).png" | wl-copy -t image/png
+
+    # Get the definition of a word
+	bindsym $mod+Shift+D exec define
+
+# Pomodoro Timer
+for_window [class="Pomofox"] floating enable
+
+# Float all Prism Launcher windows (Wayland & XWayland)
+for_window [app_id="org.prismlauncher.PrismLauncher"] floating enable, move position center
+for_window [class="PrismLauncher"] floating enable, move position center
+
+# Set main launcher window to default Windows dimensions (~950x620)
+for_window [app_id="org.prismlauncher.PrismLauncher" title="^Prism Launcher.*"] resize set 950 620, move position center
+for_window [class="PrismLauncher" title="^Prism Launcher.*"] resize set 950 620, move position center
+
+# GNOME Files (file manager)
+for_window [app_id="org.gnome.Nautilus"] floating enable
+
+# GNOME Calculator
+for_window [app_id="org.gnome.Calculator"] floating enable
+
+# Pavucontrol — PulseAudio volume mixer (per-app audio controls)
+for_window [app_id="pavucontrol"] floating enable
+
+# Calendars (covers gsimplecal, GNOME Calendar, and XWayland)
+for_window [app_id="org.gnome.Calendar"] floating enable, sticky enable
+for_window [app_id="gsimplecal"] floating enable, sticky enable
+for_window [class="gsimplecal"] floating enable, sticky enable
+
+# Ulauncher — application launcher (like Spotlight/Alfred)
+for_window [app_id="ulauncher"] floating enable, border none
+
+# mpv & Media Players (covers Wayland app_id and XWayland class)
+for_window [app_id="(?i)mpv|io\.mpv\.mpv"] floating enable
+for_window [class="(?i)mpv"] floating enable
+
+# Video Viewers (covers totem / GNOME Videos, Showtime, and X11 fallbacks)
+for_window [app_id="org.gnome.Totem"] floating enable
+for_window [app_id="org.gnome.Showtime"] floating enable
+for_window [class="(?i)totem"] floating enable
+
+# Audio Viewers / Players (covers Decibels, Music, Sound Recorder, Clapper, Audacious)
+for_window [app_id="org.gnome.Decibels"] floating enable
+for_window [app_id="org.gnome.Music"] floating enable
+for_window [app_id="org.gnome.SoundRecorder"] floating enable
+for_window [app_id="(?i)audacious"] floating enable
+for_window [class="(?i)audacious"] floating enable
+
+# Firefox Picture-in-Picture (matches any window with PiP in title)
+for_window [title="(?i)picture-in-picture"] floating enable, sticky enable, resize set 400 225
+for_window [title="(?i)picture in picture"] floating enable, sticky enable, resize set 400 225
+
+# Telegram Desktop — chat app, useful as a small always-visible window
+for_window [app_id="org.telegram.desktop"] floating enable, sticky enable
+
+# GNOME Image Viewers (Eye of GNOME / Loupe)
+for_window [app_id="org.gnome.eog"] floating enable
+for_window [app_id="org.gnome.Loupe"] floating enable
+
+# Transmission GTK — BitTorrent client, small enough to float
+for_window [app_id="transmission-gtk"] floating enable
+
+# Catch-all: float any pop-up window from any app
+for_window [window_role="pop-up"] floating enable
+
+# Catch-all: float any dialog window from any app
+for_window [window_type="dialog"] floating enable
+
+
+
+#
+# Status Bar:
+#
+# Read `man 5 sway-bar` for more information about this section.
+bar swaybar_command waybar
+
+include /etc/sway/config.d/*
