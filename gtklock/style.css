@@ -1,0 +1,80 @@
+@import url("file:///home/abdrhmn/.cache/wal/colors-waybar.css");
+
+window {
+  background-color: @background;
+  background-image: url("file:///home/abdrhmn/.cache/magicWallpapers/bg-blur.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+#clock-label {
+  font-family: "undefined medium", monospace;
+  font-size: 150px;
+  color: @color3;
+  text-shadow: 0px 0px 2px rgba(0, 0, 0, 0.85), 1px 1px 2px rgba(0, 0, 0, 0.85);
+  margin-bottom: 20px;
+}
+
+#date-label,
+#input-label,
+#unlock-button,
+#unlock-button * {
+  font-size: 0px;
+  min-width: 0px;
+  min-height: 0px;
+  margin: 0px;
+  padding: 0px;
+  border: none;
+  background: transparent;
+  color: transparent;
+  box-shadow: none;
+  opacity: 0;
+}
+
+#input-field {
+  min-width: 260px;
+  min-height: 40px;
+  border-radius: 0px;
+  border: 2px solid @color4;
+  background-color: rgba(0, 0, 0, 0.75);
+  color: @foreground;
+  font-family: "undefined medium", monospace;
+  font-size: 14px;
+  padding: 0px 10px;
+  box-shadow: none;
+  outline-style: none;
+  margin-left: 219px;
+  margin-bottom: 30px; /* Moves clock + input up 15px (20px = 10px up, 40px = 20px up) */
+}
+
+#error-label,
+#warning-label {
+  font-family: "undefined medium", monospace;
+  font-size: 14px;
+  color: @color3;
+  margin-top: 8px;
+}
+
+/* Media controls centered beneath the textbox */
+#playerctl-box {
+  background-color: rgba(0, 0, 0, 0.5);
+  border: 2px solid @color4;
+  border-radius: 0px;
+  padding: 10px 14px;
+  margin-bottom: 50px; /* Moves media box up 15px (310px = 10px up, 320px = 20px up) */
+  color: @foreground;
+  font-family: "undefined medium", monospace;
+  font-size: 13px;
+}
+
+#playerctl-box button {
+  background: transparent;
+  border: none;
+  color: @color3;
+  box-shadow: none;
+}
+
+#playerctl-box button:hover {
+  color: @foreground;
+}
