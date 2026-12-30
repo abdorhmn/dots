@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+
+# Small delay to allow the clipboard buffer to settle after keypress
+sleep 0.2
+
+# Try to get the primary selection (highlighted text) via Wayland
+# Fallback to xclip just in case you toggle sessions, then fallback to $1
+word=$(wl-paste --primary 2>/dev/null || xclip -o -selection primary 2>/dev/null || echo "$1")
+
+# Clean up whitespace/newlines
+word=$(echo "$word" | tr -d '[:space:]')
+
+# Check for empty word or special characters
+[[ -z "$word" || "$word" =~ [\/] ]] && notify-send -a "Dictionary" -h string:bgcolor:#bf616a -t 3000 "Invalid input." && exit 0
+
+query=$(curl -s --connect-timeout 5 --max-time 10 "https://api.dictionaryapi.dev/api/v2/entries/en/$word")
+
+# Check for connection error
+[ $? -ne 0 ] && notify-send -a "Dictionary" -h string:bgcolor:#bf616a -t 3000 "Connection error." && exit 1
+
+# Check for invalid word response
+if [[ "$query" == *"No Definitions Found"* ]]; then
+    notify-send -a "Dictionary" -h string:bgcolor:#bf616a -t 3000 "Word '$word' not found."
+    exit 0
+fi
+
+# Parse definitions
+def=$(echo "$query" | jq -r '[.[].meanings[] | {pos: .partOfSpeech, def: .definitions[].definition}] | .[:3].[] | "\n\(.pos). \(.def)"')
+
+# Send the notification
+notify-send -a "Dictionary" -t 10000 "$word" "$def"
+
+
+### MORE OPTIONS :)
+
+# Show first definition for each part of speech (thanks @morgengabe1 on youtube)
+# def=$(echo "$query" | jq -r '.[0].meanings[] | "\(.partOfSpeech): \(.definitions[0].definition)\n"')
+
+# Show all definitions
+# def=$(echo "$query" | jq -r '.[].meanings[] | "\n\(.partOfSpeech). \(.definitions[].definition)"')
+
+# Regex + grep for just definition, if anyone prefers that to jq
+# def=$(grep -Po '"definition":"\K(.*?)(?=")' <<< "$query")
+
+# bold=$(tput bold) # Print text bold with echo, for visual clarity
+# normal=$(tput sgr0) # Reset text to normal
+# echo "${bold}Definition of $word"
+# echo "${normal}$def"
