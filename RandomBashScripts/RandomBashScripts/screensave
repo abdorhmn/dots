@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+if [[ $1 == "matrix" ]]; then
+    cmatrix -b -C blue -s
+elif [[ $1 == "bonsai" ]]; then
+    cbonsai -l -i -S
+else
+    echo "seems you don't want to screensave :]"
+fi

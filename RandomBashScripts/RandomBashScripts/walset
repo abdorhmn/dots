@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+mkdir -p ~/.cache/magicWallpapers
+
+wal -i "$1"
+
+cp ~/.cache/wal/colors-vimiv ~/.config/vimiv/styles/pywal16
+cp ~/.cache/wal/colors-dunstrc ~/.config/dunst/dunstrc
+
+pkill dunst && dunst &
+
+(FalseKawaseBlur.sh "$1") & disown
