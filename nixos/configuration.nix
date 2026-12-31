@@ -98,7 +98,7 @@
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
-  environment.systemPackages = with pkgs; [
+  environment.systemPackages = with pkgs; [ 
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     wget
     neovim
@@ -134,6 +134,7 @@
     wdisplays
     playerctl
     gtklock-playerctl-module
+    (callPackage ./runshell.nix {})
     spotify
     slack
     discord
@@ -162,7 +163,8 @@
     chafa
     presenterm
     dunst
-    libnotify    
+    libnotify
+    waywall 
   ];
 
   fonts = {
@@ -202,12 +204,8 @@
   };
 
   # GTKLock
-  programs.gtklock = {
-    enable = true;
-    modules = with pkgs; [
-      gtklock-playerctl-module
-    ];
-  };
+  programs.gtklock.enable = true;
+  environment.pathsToLink = [ "/lib/gtklock" ];
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.

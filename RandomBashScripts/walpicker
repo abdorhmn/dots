@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# wallpick: fzf wallpaper picker in foot, with sixel previews
+# usage: wallpick [wallpaper-dir]
+
+# First run: reopen this script inside its own foot window
+if [[ $1 != --inside ]]; then
+    exec foot --app-id=walpicker "$0" --inside "$@"
+fi
+
+dir=${2:-$HOME/Pictures/Wallpapers}
+
+# fzf runs preview/bind commands with $SHELL; use bash instead of zsh
+SHELL=$(command -v bash)
+export SHELL
+export WALLPICK_LOCK=${XDG_RUNTIME_DIR:-/tmp}/wallpick.lock
+export WALLPICK_LOG=${XDG_RUNTIME_DIR:-/tmp}/wallpick.log
+
+# setsid: walset and anything it starts survive the terminal closing
+# flock: rapid Enter presses run one at a time (-o keeps daemons from holding the lock)
+find -L "$dir" -type f \
+    \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.gif' \) |
+    sort |
+    fzf --delimiter=/ --with-nth=-1 \
+        --prompt='wallpaper> ' \
+        --header='enter: set   esc: quit' \
+        --preview-window='right,65%' \
+        --preview='chafa --format=sixels --animate=off --size="${FZF_PREVIEW_COLUMNS}x${FZF_PREVIEW_LINES}" {}' \
+        --bind='enter:execute-silent(setsid -f flock -o "$WALLPICK_LOCK" walset {} >"$WALLPICK_LOG" 2>&1)'

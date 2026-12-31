@@ -9,7 +9,7 @@
     gap_size = 3
     transparency = 35
     frame_width = 0
-    frame_color="#A09561"
+    frame_color="{color4}"
     font = monospace 11
     corner_radius = 0
     min_icon_size = 32
@@ -17,20 +17,20 @@
     format = "<b>%s</b>\n%b"
 
 [urgency_low]
-    foreground = "#24140f"
-    background = "#CCB59E"
-    frame_color = "#A09561"
+    foreground = "{background}"
+    background = "{color6}"
+    frame_color = "{color4}"
     timeout = 5
 
 [urgency_normal]
-    foreground = "#24140f"
-    background = "#CCB59E"
-    frame_color = "#A09561"
+    foreground = "{background}"
+    background = "{color6}"
+    frame_color = "{color4}"
     timeout = 5
 
 [urgency_critical]
-    foreground = "#CCB59E"
-    background = "#24140f"
-    frame_color = "#CCB59E"
+    foreground = "{color6}"
+    background = "{background}"
+    frame_color = "{color6}"
     timeout = 15
 

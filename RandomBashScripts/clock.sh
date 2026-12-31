@@ -13,7 +13,7 @@ esac
 
 # Check if the first argument passed to the script is "hyprlock"
 if [ "$1" = "hyprlock" ]; then
-    echo "$TIME $AMPM"
+    printf '%s' "$TIME $AMPM"
 else
-    echo " $DATE  $TIME $AMPM"
+    printf '%s' " $DATE  $TIME $AMPM"
 fi

@@ -10,14 +10,6 @@
     histSize = 1000000;
     histFile = "$HOME/.cache/zsh_history";
 
-    loginShellInit = ''
-      if [ -d "$HOME/RandomBashScripts" ]; then
-        export PATH="$HOME/RandomBashScripts:$PATH"
-      fi
-      if [ -d "$HOME/.cargo/bin" ]; then
-        export PATH="$HOME/.cargo/bin:$PATH"
-      fi
-    '';
   };
 
   users.users.abdrhmn.shell = pkgs.zsh;
